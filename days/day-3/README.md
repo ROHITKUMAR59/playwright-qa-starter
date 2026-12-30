@@ -16,7 +16,7 @@
 ## Do it yourself: run on GitHub
 
 1. Make your copy with **Use this template** and clone it.
-2. Change the name in one test, then:
+2. In `tests/day-1/01-first.spec.ts`, change the test name, then:
    ```bash
    git add -A
    git commit -m "my first CI run"
@@ -24,7 +24,20 @@
    ```
 3. Open your repository's **Actions** tab and open the run.
 4. Download the `playwright-report` artifact, unzip it and open `index.html`.
-5. Now break an assertion, push again, and find the reason in the report.
+5. In the same file change `'Welcome'` inside `toHaveText` to `'Hello'`, push again, find the reason
+   in the report, then undo it and push.
+
+## Do it yourself: put your own work in CI
+
+The workflow runs `npm test`: the demos and the given solutions, **not your exercises**.
+When a day's exercises pass on your laptop, add it to `.github/workflows/playwright.yml`,
+under the `- run: npm test` line with the same indentation:
+
+```yaml
+      - run: npm run day1
+```
+
+Do the same for `day2` and `day3`. Now a green run proves your work.
 
 ## Remember
 
@@ -44,5 +57,5 @@
 ## Done when
 
 - `npm run day3` shows everything passing.
-- Your own repository has a green Actions run.
+- Your own repository has a green Actions run that includes `day1`, `day2` and `day3`.
 - You can name three causes of flaky tests and the fix for each.

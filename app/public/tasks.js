@@ -79,9 +79,15 @@ addForm.addEventListener('submit', async (event) => {
   const title = addForm.elements.title.value;
   // Clear now, so a slow server cannot wipe the next title while you type it.
   addForm.reset();
-  const task = await api('/api/tasks', 'POST', { title });
-  tasks.push(task);
-  render();
+  // One save at a time, so tasks are listed in the order you added them.
+  const submit = addForm.querySelector('button');
+  submit.disabled = true;
+  try {
+    tasks.push(await api('/api/tasks', 'POST', { title }));
+    render();
+  } finally {
+    submit.disabled = false;
+  }
 });
 
 document.querySelector('#logout').addEventListener('click', async () => {
