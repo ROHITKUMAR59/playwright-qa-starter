@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1c2330; }
+main { max-width: 30rem; margin: 2rem auto; padding: 1.5rem; background: #fff; border-radius: 8px; }
+header, li, #add { display: flex; gap: .5rem; align-items: center; }
+header, li { justify-content: space-between; }
+#login, #login label { display: grid; gap: .5rem; }
+#add label, li label { flex: 1; }
+input:not([type=checkbox]) { font: inherit; padding: .4rem; box-sizing: border-box; }
+button { font: inherit; padding: .4rem .8rem; cursor: pointer; }
+ul { padding: 0; }
+li { list-style: none; padding: .4rem 0; border-bottom: 1px solid #e3e6eb; }
+li input:checked + span { text-decoration: line-through; color: #596273; }
+[role=alert] { color: #b00020; }

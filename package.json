@@ -3,11 +3,23 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "playwright test",
-    "report": "playwright show-report"
+    "check": "node scripts/check.mjs",
+    "app": "node app/server.mjs",
+    "test": "playwright test --project=demos --project=solutions",
+    "day1": "playwright test --project=exercises exercises/day-1",
+    "day2": "playwright test --project=exercises exercises/day-2",
+    "day3": "playwright test --project=exercises exercises/day-3",
+    "ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
   }
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My tasks · Practice App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>My tasks</h1>
+      <button id="logout" type="button">Sign out</button>
+    </header>
+    <p id="user"></p>
+    <form id="add">
+      <label>New task <input name="title" maxlength="100" autocomplete="off"></label>
+      <button disabled>Add task</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <p id="status" role="status">Loading tasks…</p>
+    <ul id="tasks" aria-label="Tasks"></ul>
+    <p data-testid="tasks-left" id="left"></p>
+  </main>
+  <script src="/tasks.js"></script>
+</body>
+</html>
