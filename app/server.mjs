@@ -7,7 +7,6 @@ import { readFile } from 'node:fs/promises';
 const PORT = Number(process.env.PORT ?? 4320);
 // Any email address can sign in with this practice password.
 const PASSWORD = 'Test@1234';
-const sessions = new Map(); // session id -> email
 const tasksByUser = new Map(); // email -> task[]
 
 const files = {
@@ -45,8 +44,11 @@ async function readJson(req) {
   }
 }
 
-function sessionId(req) {
-  return /(?:^|;\s*)sid=([^;]+)/.exec(req.headers.cookie ?? '')?.[1];
+// The cookie holds the email, so a saved login still works after a restart.
+// Never do this in a real app: anyone could write this cookie.
+function signedInUser(req) {
+  const sid = /(?:^|;\s*)sid=([\w-]+)/.exec(req.headers.cookie ?? '')?.[1];
+  return sid && Buffer.from(sid, 'base64url').toString();
 }
 
 function cleanTitle(value) {
@@ -56,7 +58,7 @@ function cleanTitle(value) {
 
 async function handle(req, res) {
   const { pathname } = new URL(req.url, 'http://localhost');
-  const user = sessions.get(sessionId(req));
+  const user = signedInUser(req);
 
   if (req.method === 'GET' && Object.hasOwn(files, pathname)) {
     if (pathname === '/tasks' && !user) return send(res, 302, '', 'text/plain', { Location: '/' });
@@ -70,10 +72,9 @@ async function handle(req, res) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || body.password !== PASSWORD) {
       return send(res, 401, { error: 'Wrong email or password' });
     }
-    const id = randomUUID();
-    sessions.set(id, email);
+    const sid = Buffer.from(email).toString('base64url');
     return send(res, 200, { email }, 'application/json', {
-      'Set-Cookie': `sid=${id}; HttpOnly; SameSite=Strict; Path=/`,
+      'Set-Cookie': `sid=${sid}; HttpOnly; SameSite=Strict; Path=/`,
     });
   }
 
@@ -83,7 +84,6 @@ async function handle(req, res) {
   if (!user) return send(res, 401, { error: 'Please sign in' });
 
   if (req.method === 'POST' && pathname === '/api/logout') {
-    sessions.delete(sessionId(req));
     return send(res, 204, undefined, 'application/json', { 'Set-Cookie': 'sid=; Max-Age=0; Path=/' });
   }
   if (req.method === 'GET' && pathname === '/api/me') return send(res, 200, { email: user });

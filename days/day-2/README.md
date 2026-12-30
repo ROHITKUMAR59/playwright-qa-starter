@@ -22,6 +22,9 @@ If time is short, give exercises 4 and 5 as homework.
 - A fixture prepares something, hands it to the test with `use()`, and can clean up after it.
 - A saved login is shared. Tests that change data must not depend on what other tests leave behind.
 - `page.request` shares cookies with the page; the `request` fixture has its own.
+- UI mode skips setup projects. If a saved-login test fails there, run `npm test` once, or tick
+  `setup` in the project filter and run it.
+- UI mode shows one project at first. Tick `exercises` in the filter to see your tasks.
 - `playwright/.auth/` holds a session cookie. It is in `.gitignore`; keep it that way.
 
 ## Homework

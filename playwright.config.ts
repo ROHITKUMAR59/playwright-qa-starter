@@ -17,12 +17,13 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    // Logs in once and saves the cookie. Used from Day 2.
-    { name: 'setup', testMatch: 'support/auth.setup.ts' },
+    // The first project is the one UI mode selects, so demos come first.
     { name: 'demos', testDir: './tests', use: chrome, dependencies: ['setup'] },
     { name: 'solutions', testDir: './solutions', use: chrome, dependencies: ['setup'] },
     // Your tasks. They fail until you finish them.
     { name: 'exercises', testDir: './exercises', use: chrome, dependencies: ['setup'] },
+    // Logs in once and saves the cookie. Used from Day 2.
+    { name: 'setup', testMatch: 'support/auth.setup.ts' },
   ],
   // Playwright starts the practice app for you and stops it afterwards.
   webServer: {
